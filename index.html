@@ -4,7 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>職人キャリアアップ相談｜建設・土木の職人向け（モック）</title>
-<link rel="stylesheet" href="assets/css/style.css">
+<style>
+:root{--navy:#14284b;--navy2:#1f3a66;--orange:#f28c28;--orange-d:#d9731a;--paper:#f6f4ee;--line:#d9dfe8;--ink:#1c2533;--muted:#5d6878}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:var(--paper);line-height:1.7}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mock{background:#222;color:#fff;text-align:center;font-size:12px;padding:4px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;color:var(--navy);letter-spacing:.04em}
+.logo span{color:var(--orange)}
+.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;text-decoration:none;border:0;border-radius:6px;padding:12px 22px;cursor:pointer;font-size:16px}
+.btn:hover{background:var(--orange-d)}
+.btn.sm{padding:8px 16px;font-size:14px}
+/* hero: blueprint grid */
+.hero{background-color:var(--navy);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;color:#fff;padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.tag{display:inline-block;border:1px solid var(--orange);color:var(--orange);font-size:13px;padding:2px 10px;border-radius:3px;margin-bottom:14px}
+.hero h1{font-size:40px;line-height:1.35;margin:0 0 16px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{color:#d6dded;margin:0 0 26px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.3);border-radius:6px;padding:14px;text-align:center}
+.stat b{display:block;font-size:28px;color:var(--orange)}
+.stat small{font-size:12px;color:#c3cbe0}
+.note{font-size:11px;color:#9aa6c2;margin-top:8px}
+section{padding:64px 0}
+h2{font-size:28px;color:var(--navy);margin:0 0 8px;text-align:center}
+.sub{text-align:center;color:var(--muted);margin:0 0 36px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:6px;padding:22px}
+.card h3{margin:0 0 6px;color:var(--navy);font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.num{font-family:monospace;color:var(--orange);font-weight:700;font-size:13px}
+.trades{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.trades span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);padding:20px;position:relative;text-align:center}
+.step:not(:last-child)::after{content:"▶";position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:var(--orange);z-index:1}
+.step b{display:block;color:var(--navy)}
+.step small{color:var(--muted)}
+.voice{background:#fff;border-left:4px solid var(--navy);padding:18px 20px;border-radius:4px;font-size:14px}
+.voice cite{display:block;margin-top:8px;font-style:normal;color:var(--muted);font-size:12px}
+/* form */
+.formsec{background:var(--navy2)}
+.formsec h2,.formsec .sub{color:#fff}
+.formbox{background:#fff;max-width:720px;margin:0 auto;border-radius:8px;padding:32px;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.progress{display:flex;gap:6px;margin-bottom:24px}
+.progress div{flex:1;height:6px;background:var(--line);border-radius:3px}
+.progress div.on{background:var(--orange)}
+.pstep{display:none}.pstep.active{display:block}
+.pstep h3{margin:0 0 16px;color:var(--navy);font-size:18px}
+.field{margin-bottom:18px}
+label.l{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.req{background:var(--orange);color:#fff;font-size:11px;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:middle}
+.opt{background:#aab3c2;color:#fff;font-size:11px;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:middle}
+input[type=text],input[type=tel],input[type=email],select{width:100%;padding:12px;border:1px solid #c5ccd8;border-radius:6px;font-size:16px;background:#fff}
+input:focus,select:focus{outline:2px solid var(--orange);border-color:var(--orange)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{border:1px solid #c5ccd8;border-radius:6px;padding:8px 12px;cursor:pointer;font-size:14px;user-select:none}
+.chips input{display:none}
+.chips label:has(input:checked){background:var(--navy);color:#fff;border-color:var(--navy)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:#c0392b;font-size:13px;margin-top:4px;display:none}
+.field.bad .err{display:block}
+.field.bad input,.field.bad select{border-color:#c0392b}
+.terms{border:1px dashed #c5ccd8;background:#fafbfc;border-radius:6px;padding:14px;font-size:13px;color:var(--muted);height:110px;overflow:auto;margin-bottom:12px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.thanks{text-align:center;padding:20px 0}
+.thanks b{font-size:22px;color:var(--navy);display:block;margin-bottom:8px}
+footer{background:#0d1b33;color:#8d9ab5;font-size:12px;text-align:center;padding:24px}
+.fixed-cta{display:none}
+@media(max-width:760px){
+ .hero .wrap,.grid3,.flow{grid-template-columns:1fr}
+ .hero h1{font-size:28px}
+ .step:not(:last-child)::after{content:"▼";right:50%;top:auto;bottom:-14px;transform:translateX(50%)}
+ .row2{grid-template-columns:1fr}
+ .formbox{padding:20px}
+ .fixed-cta{display:block;position:fixed;bottom:0;left:0;right:0;padding:10px;background:rgba(255,255,255,.95);border-top:1px solid var(--line);z-index:20}
+ .fixed-cta .btn{display:block;text-align:center}
+ body{padding-bottom:70px}
+}
+</style>
 </head>
 <body>
 <div class="mock">※ デザインモックです。数値・事例・規約はダミーです</div>
@@ -121,6 +204,18 @@
 <footer>© 職人キャリアアップ（仮称）｜運営会社情報・プライバシーポリシー・利用規約（後日追加）</footer>
 <div class="fixed-cta"><a class="btn" href="#form">60秒で無料相談 ▶</a></div>
 
-<script src="assets/js/form.js" defer></script>
+<script>
+(function(){
+ var f=document.getElementById('f'),cur=1,max=3,bars=document.querySelectorAll('.progress div'),next=document.getElementById('next'),back=document.getElementById('back');
+ function val(n){var els=f.elements[n];if(!els)return'';if(els.length!==undefined&&els.tagName!=='SELECT'){var a=[];for(var i=0;i<els.length;i++)if(els[i].checked)a.push(els[i].value);return a.join(',')}if(els.type==='checkbox')return els.checked?'1':'';return els.value.trim()}
+ function ok(n,v){if(n==='tel')return /^0\d{9,10}$/.test(v.replace(/-/g,''));return !!v}
+ function check(){var good=true;document.querySelectorAll('.pstep[data-s="'+cur+'"] .field[data-req]').forEach(function(el){var n=el.dataset.req,b=ok(n,val(n));el.classList.toggle('bad',!b);if(!b)good=false});return good}
+ function show(s){cur=s;document.querySelectorAll('.pstep').forEach(function(p){p.classList.toggle('active',+p.dataset.s===s)});bars.forEach(function(b,i){b.classList.toggle('on',i<s)});back.style.visibility=s>1?'visible':'hidden';next.textContent=s===max?'この内容で申し込む':'次へ ▶';if(location.hash!=='#form-step'+s)history.replaceState(null,'','#form-step'+s)}
+ next.onclick=function(){if(!check())return;if(cur<max){show(cur+1);document.getElementById('form').scrollIntoView({behavior:'smooth'})}else{var o={};['trade','exp','lic','style','wish','pref','when','name','age','tel','mail','time'].forEach(function(n){o[n]=val(n)});f.style.display='none';document.querySelector('.progress').style.display='none';document.getElementById('thanks').style.display='block';document.getElementById('dump').textContent='送信予定データ（確認用）\n'+JSON.stringify(o,null,2)}};
+ back.onclick=function(){if(cur>1)show(cur-1)};
+ f.addEventListener('change',function(e){var fl=e.target.closest('.field.bad');if(fl&&ok(fl.dataset.req,val(fl.dataset.req)))fl.classList.remove('bad')});
+ var m=location.hash.match(/^#form-step(\d)$/);if(m){show(+m[1]);document.getElementById('form').scrollIntoView()}
+})();
+</script>
 </body>
 </html>
