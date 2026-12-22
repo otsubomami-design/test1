@@ -208,7 +208,7 @@ footer{background:#0d1b33;color:#8d9ab5;font-size:12px;text-align:center;padding
 <script>
 (function(){
  // ▼ Apps Script の setup の実行ログに出る「var FORM={…};」の1行と置き換える
- var FORM=null;
+ var FORM={"url":"https://docs.google.com/forms/d/e/1FAIpQLSfjjlgJ2XEefs-PIO3Qak2Oq2PPfI0uSAFMyTAvLqyw3tG_yQ/formResponse","entry":{"trade":"entry.1373956763","exp":"entry.960547372","lic":"entry.889961207","style":"entry.167707210","wish":"entry.1906069078","pref":"entry.739246275","when":"entry.1726569618","name":"entry.1168009300","age":"entry.576176321","tel":"entry.835831774","mail":"entry.1112447503","time":"entry.1834239111","agree":"entry.1718577062","id":"entry.1898808317"}};
  var f=document.getElementById('f'),cur=1,max=3,bars=document.querySelectorAll('.progress div'),next=document.getElementById('next'),back=document.getElementById('back');
  function val(n){var els=f.elements[n];if(!els)return'';if(els.length!==undefined&&els.tagName!=='SELECT'){var a=[];for(var i=0;i<els.length;i++)if(els[i].checked)a.push(els[i].value);return a.join(',')}if(els.type==='checkbox')return els.checked?'1':'';return els.value.trim()}
  function ok(n,v){if(n==='tel')return /^0\d{9,10}$/.test(v.replace(/-/g,''));return !!v}
