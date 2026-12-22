@@ -195,9 +195,10 @@ footer{background:#0d1b33;color:#8d9ab5;font-size:12px;text-align:center;padding
     <div class="field" data-req="agree"><label style="font-size:14px;cursor:pointer"><input type="checkbox" name="agree"> 個人情報の取り扱い・利用規約に同意する</label><div class="err">同意が必要です</div></div>
    </div>
 
+   <div class="err" id="send-err" role="alert">送信できませんでした。通信状況を確認して、もう一度お試しください。</div>
    <div class="nav"><button type="button" class="btn ghost" id="back" style="visibility:hidden">◀ 戻る</button><button type="button" class="btn" id="next">次へ ▶</button></div>
   </form>
-  <div class="thanks" id="thanks" style="display:none"><b>お申し込みありがとうございます</b><p>担当アドバイザーより、ご希望の時間帯にご連絡します。<br>（モックのため実際には送信されていません）</p><pre id="dump" style="text-align:left;background:#f3f5f8;padding:12px;border-radius:6px;font-size:12px;white-space:pre-wrap"></pre><button class="btn ghost" onclick="location.hash='form';location.reload()">最初からやり直す</button></div>
+  <div class="thanks" id="thanks" style="display:none"><b>お申し込みありがとうございます</b><p>担当アドバイザーより、ご希望の時間帯にご連絡します。</p><button class="btn ghost" onclick="location.hash='form';location.reload()">最初からやり直す</button></div>
  </div>
 </div></section>
 
@@ -206,12 +207,27 @@ footer{background:#0d1b33;color:#8d9ab5;font-size:12px;text-align:center;padding
 
 <script>
 (function(){
+ // ▼ Apps Script をデプロイして発行された「ウェブアプリの URL」（末尾 /exec）を貼り付ける
+ var ENDPOINT='https://script.google.com/a/macros/xmile.co.jp/s/AKfycbw3cp1nsacsnoQVDr4NlPsXnnik0W6qpOgu28R81bAzfll60iPrM1HMem7tVJgSE9XQ/exec';
  var f=document.getElementById('f'),cur=1,max=3,bars=document.querySelectorAll('.progress div'),next=document.getElementById('next'),back=document.getElementById('back');
  function val(n){var els=f.elements[n];if(!els)return'';if(els.length!==undefined&&els.tagName!=='SELECT'){var a=[];for(var i=0;i<els.length;i++)if(els[i].checked)a.push(els[i].value);return a.join(',')}if(els.type==='checkbox')return els.checked?'1':'';return els.value.trim()}
  function ok(n,v){if(n==='tel')return /^0\d{9,10}$/.test(v.replace(/-/g,''));return !!v}
  function check(){var good=true;document.querySelectorAll('.pstep[data-s="'+cur+'"] .field[data-req]').forEach(function(el){var n=el.dataset.req,b=ok(n,val(n));el.classList.toggle('bad',!b);if(!b)good=false});return good}
  function show(s){cur=s;document.querySelectorAll('.pstep').forEach(function(p){p.classList.toggle('active',+p.dataset.s===s)});bars.forEach(function(b,i){b.classList.toggle('on',i<s)});back.style.visibility=s>1?'visible':'hidden';next.textContent=s===max?'この内容で申し込む':'次へ ▶';if(location.hash!=='#form-step'+s)history.replaceState(null,'','#form-step'+s)}
- next.onclick=function(){if(!check())return;if(cur<max){show(cur+1);document.getElementById('form').scrollIntoView({behavior:'smooth'})}else{var o={};['trade','exp','lic','style','wish','pref','when','name','age','tel','mail','time'].forEach(function(n){o[n]=val(n)});f.style.display='none';document.querySelector('.progress').style.display='none';document.getElementById('thanks').style.display='block';document.getElementById('dump').textContent='送信予定データ（確認用）\n'+JSON.stringify(o,null,2)}};
+ var sid=Date.now().toString(36)+Math.random().toString(36).slice(2,10),sending=false,sendErr=document.getElementById('send-err');
+ function send(){
+  if(sending)return;
+  var o={id:sid};['trade','exp','lic','style','wish','pref','when','name','age','tel','mail','time','agree'].forEach(function(n){o[n]=val(n)});
+  sending=true;next.disabled=back.disabled=true;next.textContent='送信中…';sendErr.style.display='none';
+  var ac=new AbortController(),timer=setTimeout(function(){ac.abort()},40000);
+  // Content-Type を付けない（text/plain）ことで、Apps Script が対応しないプリフライトを避ける
+  Promise.resolve().then(function(){if(!ENDPOINT)throw new Error('ENDPOINT が未設定です');return fetch(ENDPOINT,{method:'POST',body:JSON.stringify(o),signal:ac.signal})})
+  .then(function(r){return r.json()})
+  .then(function(r){if(!r.ok)throw new Error(r.error);f.style.display='none';document.querySelector('.progress').style.display='none';document.getElementById('thanks').style.display='block'})
+  .catch(function(e){console.error(e);sendErr.style.display='block';next.textContent='もう一度送信する'})
+  .then(function(){clearTimeout(timer);sending=false;next.disabled=back.disabled=false});
+ }
+ next.onclick=function(){if(!check())return;if(cur<max){show(cur+1);document.getElementById('form').scrollIntoView({behavior:'smooth'})}else send()};
  back.onclick=function(){if(cur>1)show(cur-1)};
  f.addEventListener('change',function(e){var fl=e.target.closest('.field.bad');if(fl&&ok(fl.dataset.req,val(fl.dataset.req)))fl.classList.remove('bad')});
  var m=location.hash.match(/^#form-step(\d)$/);if(m){show(+m[1]);document.getElementById('form').scrollIntoView()}
