@@ -207,8 +207,8 @@ footer{background:#0d1b33;color:#8d9ab5;font-size:12px;text-align:center;padding
 
 <script>
 (function(){
- // ▼ Apps Script をデプロイして発行された「ウェブアプリの URL」（末尾 /exec）を貼り付ける
- var ENDPOINT='https://script.google.com/a/macros/xmile.co.jp/s/AKfycbw3cp1nsacsnoQVDr4NlPsXnnik0W6qpOgu28R81bAzfll60iPrM1HMem7tVJgSE9XQ/exec';
+ // ▼ Apps Script の setup の実行ログに出る「var FORM={…};」の1行と置き換える
+  'var FORM=' + JSON.stringify({ url: viewUrl.replace(/\/viewform.*$/, '/formResponse'), entry: getEntryIds(form) }) + ';');;
  var f=document.getElementById('f'),cur=1,max=3,bars=document.querySelectorAll('.progress div'),next=document.getElementById('next'),back=document.getElementById('back');
  function val(n){var els=f.elements[n];if(!els)return'';if(els.length!==undefined&&els.tagName!=='SELECT'){var a=[];for(var i=0;i<els.length;i++)if(els[i].checked)a.push(els[i].value);return a.join(',')}if(els.type==='checkbox')return els.checked?'1':'';return els.value.trim()}
  function ok(n,v){if(n==='tel')return /^0\d{9,10}$/.test(v.replace(/-/g,''));return !!v}
@@ -220,10 +220,9 @@ footer{background:#0d1b33;color:#8d9ab5;font-size:12px;text-align:center;padding
   var o={id:sid};['trade','exp','lic','style','wish','pref','when','name','age','tel','mail','time','agree'].forEach(function(n){o[n]=val(n)});
   sending=true;next.disabled=back.disabled=true;next.textContent='送信中…';sendErr.style.display='none';
   var ac=new AbortController(),timer=setTimeout(function(){ac.abort()},40000);
-  // Content-Type を付けない（text/plain）ことで、Apps Script が対応しないプリフライトを避ける
-  Promise.resolve().then(function(){if(!ENDPOINT)throw new Error('ENDPOINT が未設定です');return fetch(ENDPOINT,{method:'POST',body:JSON.stringify(o),signal:ac.signal})})
-  .then(function(r){return r.json()})
-  .then(function(r){if(!r.ok)throw new Error(r.error);f.style.display='none';document.querySelector('.progress').style.display='none';document.getElementById('thanks').style.display='block'})
+  // Google フォームは送信結果を外部サイトに返さない（no-cors）。通信エラーのみ検知できる
+  Promise.resolve().then(function(){if(!FORM)throw new Error('FORM が未設定です');o.agree='同意';var q=new URLSearchParams();Object.keys(FORM.entry).forEach(function(n){if(o[n])q.append(FORM.entry[n],o[n])});return fetch(FORM.url,{method:'POST',mode:'no-cors',credentials:'omit',body:q,signal:ac.signal})})
+  .then(function(){f.style.display='none';document.querySelector('.progress').style.display='none';document.getElementById('thanks').style.display='block'})
   .catch(function(e){console.error(e);sendErr.style.display='block';next.textContent='もう一度送信する'})
   .then(function(){clearTimeout(timer);sending=false;next.disabled=back.disabled=false});
  }
